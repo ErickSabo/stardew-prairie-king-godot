@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://blj4wqqxb1sts"]
+
+[ext_resource type="Script" uid="uid://bsgoap8whdb45" path="res://scenes/ui/hud.gd" id="1_kw0id"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1060661837]
+script = ExtResource("1_kw0id")
+
+[node name="LivesLabel" type="Label" parent="." unique_id=973061542]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 76.0
+offset_bottom = 39.0
+theme_override_font_sizes/font_size = 20
+text = "Vidas: 3"

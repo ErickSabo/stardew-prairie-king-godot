@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ctckug4xtv25k"]
+
+[ext_resource type="Script" uid="uid://c4nn551p36uqc" path="res://scenes/ui/game_over_screen.gd" id="1_0pcqs"]
+
+[node name="GameOverScreen" type="CanvasLayer" unique_id=1991949052]
+process_mode = 3
+script = ExtResource("1_0pcqs")
+
+[node name="Background" type="ColorRect" parent="." unique_id=269886000]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7058824)
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=1825790195]
+offset_left = 185.0
+offset_top = 90.0
+offset_right = 461.0
+offset_bottom = 157.0
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+
+[node name="RestartButton" type="Button" parent="." unique_id=1437224985]
+offset_left = 282.0
+offset_top = 189.0
+offset_right = 373.0
+offset_bottom = 220.0
+text = "Reintentar"

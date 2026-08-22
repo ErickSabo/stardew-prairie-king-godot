@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://blyx6bnm214nf"]
+
+[ext_resource type="Script" uid="uid://ba4csb1a4tk3v" path="res://scenes/enemy_spawner.gd" id="1_wimyj"]
+
+[node name="EnemySpawner" type="Node2D" unique_id=1712660100]
+script = ExtResource("1_wimyj")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=874280138]
+wait_time = 1.5

@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+.import/
+export.cfg
+export_credentials.cfg
+*.translation
+
+# Builds/exports
+build/
+android/build/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.tmp

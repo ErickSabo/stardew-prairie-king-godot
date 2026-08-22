@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cjm5q5ya84ofo"]
+
+[ext_resource type="Script" uid="uid://unugfn3b026u" path="res://scenes/projectiles/bullet.gd" id="1_ci251"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bhunq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 1.0
+
+[node name="Bullet" type="Area2D" unique_id=2128573025]
+position = Vector2(65, 33)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_ci251")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1423659630]
+modulate = Color(1, 0.09411765, 0, 1)
+self_modulate = Color(1, 0.023529412, 0.011764706, 1)
+scale = Vector2(4, 4)
+texture = SubResource("PlaceholderTexture2D_bhunq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1642940653]
+scale = Vector2(4, 4)
+shape = SubResource("CircleShape2D_bhunq")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1420774882]
+scale = Vector2(4, 4)
+rect = Rect2(-1, -1, 2, 2)

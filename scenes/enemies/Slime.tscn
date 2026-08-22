@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cwo1h5tkwipty"]
+
+[ext_resource type="Script" uid="uid://7x4c5x4mbtpv" path="res://scenes/enemies/slime.gd" id="1_im251"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bhunq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
+
+[node name="Slime" type="CharacterBody2D" unique_id=731261540]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_im251")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=972188455]
+modulate = Color(0, 0, 0.02745098, 1)
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-2.682209e-07, 2.3841858e-07)
+scale = Vector2(16, 15.999999)
+texture = SubResource("PlaceholderTexture2D_bhunq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1759362998]
+shape = SubResource("CircleShape2D_bhunq")
+
+[node name="HurtArea" type="Area2D" parent="." unique_id=193441609]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtArea" unique_id=37433170]
+shape = SubResource("CircleShape2D_riqys")
