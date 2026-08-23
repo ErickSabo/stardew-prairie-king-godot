@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7x4c5x4mbtpv" path="res://scenes/enemies/slime.gd" id="1_im251"]
 [ext_resource type="PackedScene" uid="uid://djws4e8r6rhk6" path="res://scenes/pickups/PowerUp.tscn" id="2_qf73r"]
+[ext_resource type="PackedScene" uid="uid://c1yu7skpbsl8b" path="res://scenes/pickups/Coin.tscn" id="3_qfcr1"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bhunq"]
 
@@ -12,9 +13,10 @@ radius = 8.0
 
 [node name="Slime" type="CharacterBody2D" unique_id=731261540]
 collision_layer = 2
-collision_mask = 0
+collision_mask = 2
 script = ExtResource("1_im251")
 power_up_scene = ExtResource("2_qf73r")
+coin_scene = ExtResource("3_qfcr1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=972188455]
 modulate = Color(0, 0, 0.02745098, 1)
@@ -39,3 +41,10 @@ offset_right = 36.0
 offset_bottom = -3.0
 theme_override_font_sizes/font_size = 24
 text = "?"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1278494580]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0.07784278, 0.5054686, 2.0214916e-06, 1)

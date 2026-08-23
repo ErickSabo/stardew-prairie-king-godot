@@ -19,11 +19,12 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://caqkp7ot6d2hd"
 PowerUpManager="*uid://g4i6pokej6rx"
+Arena="*uid://x3s6ocw01m4w"
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=360
+window/size/viewport_width=740
+window/size/viewport_height=500
 window/stretch/mode="canvas_items"
 
 [input]

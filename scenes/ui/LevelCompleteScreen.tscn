@@ -15,16 +15,16 @@ grow_vertical = 2
 color = Color(0.09112822, 0.39855883, 0.06356615, 0.7058824)
 
 [node name="LevelCompleteLabel" type="Label" parent="." unique_id=1414847734]
-offset_left = 148.0
-offset_top = 109.0
-offset_right = 530.0
-offset_bottom = 176.0
+offset_left = 188.0
+offset_top = 179.0
+offset_right = 570.0
+offset_bottom = 246.0
 theme_override_font_sizes/font_size = 48
 text = "¡LEVEL CLEARED!"
 
 [node name="MainMenuButton" type="Button" parent="." unique_id=573909397]
-offset_left = 276.0
-offset_top = 212.0
-offset_right = 372.0
-offset_bottom = 243.0
+offset_left = 316.0
+offset_top = 282.0
+offset_right = 412.0
+offset_bottom = 313.0
 text = "Main menu"

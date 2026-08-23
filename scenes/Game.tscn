@@ -11,8 +11,20 @@
 [node name="Game" type="Node2D" unique_id=1036950763]
 script = ExtResource("1_kiw3p")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1068956281]
+offset_right = 740.0
+offset_bottom = 500.0
+color = Color(0, 0, 0, 1)
+
+[node name="FieldBackground" type="ColorRect" parent="." unique_id=494757301]
+offset_left = 153.0
+offset_top = 26.0
+offset_right = 603.0
+offset_bottom = 476.0
+color = Color(0.44, 0.28292, 0.1628, 1)
+
 [node name="Player" parent="." unique_id=665004234 instance=ExtResource("1_ibkli")]
-position = Vector2(310, 163)
+position = Vector2(378, 260)
 
 [node name="Hud" parent="." unique_id=1060661837 instance=ExtResource("3_cpr0p")]
 

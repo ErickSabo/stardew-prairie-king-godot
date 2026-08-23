@@ -18,3 +18,11 @@ offset_left = 21.0
 offset_top = 20.0
 offset_right = 61.0
 offset_bottom = 43.0
+
+[node name="CoinsLabel" type="Label" parent="." unique_id=638998704]
+offset_left = 17.0
+offset_top = 92.0
+offset_right = 128.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 20
+text = "Monedas: 0"

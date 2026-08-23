@@ -29,6 +29,7 @@ func _physics_process(delta: float) -> void:
 
 	velocity = input_direction * speed
 	move_and_slide()
+	global_position = Arena.clamp_to_field(global_position)
 
 	if not can_shoot:
 		return

@@ -22,17 +22,17 @@ color = Color(0.3254902, 0.101960786, 1, 1)
 
 [node name="TitleLabel" type="Label" parent="." unique_id=1167692088]
 layout_mode = 0
-offset_left = 152.0
-offset_top = 59.0
-offset_right = 489.0
-offset_bottom = 114.0
+offset_left = 212.0
+offset_top = 164.0
+offset_right = 549.0
+offset_bottom = 219.0
 theme_override_font_sizes/font_size = 40
 text = "Rey de la Pradera"
 
 [node name="PlayButton" type="Button" parent="." unique_id=1931660179]
 layout_mode = 0
-offset_left = 297.0
-offset_top = 229.0
-offset_right = 338.0
-offset_bottom = 260.0
+offset_left = 364.0
+offset_top = 289.0
+offset_right = 405.0
+offset_bottom = 320.0
 text = "Play"
