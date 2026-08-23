@@ -28,3 +28,10 @@ offset_top = 189.0
 offset_right = 373.0
 offset_bottom = 220.0
 text = "Reintentar"
+
+[node name="MainMenuButton" type="Button" parent="." unique_id=292891302]
+offset_left = 282.0
+offset_top = 242.0
+offset_right = 378.0
+offset_bottom = 273.0
+text = "Main menu"

@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Rey de la pradera_like"
-run/main_scene="uid://db66ycr2b6gip"
+run/main_scene="uid://ctc57ilmejxxj"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
 GameManager="*uid://caqkp7ot6d2hd"
+PowerUpManager="*uid://g4i6pokej6rx"
 
 [display]
 
@@ -65,6 +66,11 @@ disparar_arriba={
 disparar_abajo={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194322,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+use_power_up={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
 ]
 }
 

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://rmjlv652wjh3"]
+
+[ext_resource type="Script" uid="uid://ckpupby7q471s" path="res://scenes/ui/level_complete_screen.gd" id="1_elp4n"]
+
+[node name="LevelCompleteScreen" type="CanvasLayer" unique_id=1161231552]
+process_mode = 3
+script = ExtResource("1_elp4n")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1432371193]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09112822, 0.39855883, 0.06356615, 0.7058824)
+
+[node name="LevelCompleteLabel" type="Label" parent="." unique_id=1414847734]
+offset_left = 148.0
+offset_top = 109.0
+offset_right = 530.0
+offset_bottom = 176.0
+theme_override_font_sizes/font_size = 48
+text = "¡LEVEL CLEARED!"
+
+[node name="MainMenuButton" type="Button" parent="." unique_id=573909397]
+offset_left = 276.0
+offset_top = 212.0
+offset_right = 372.0
+offset_bottom = 243.0
+text = "Main menu"

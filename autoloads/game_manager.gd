@@ -21,3 +21,7 @@ func lose_life() -> void:
 func reset_lives() -> void:
 	current_lives = max_lives
 	lives_changed.emit(current_lives)
+
+func add_life() -> void:
+	current_lives += 1
+	lives_changed.emit(current_lives)

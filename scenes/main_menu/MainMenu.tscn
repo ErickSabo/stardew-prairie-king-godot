@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ctc57ilmejxxj"]
+
+[ext_resource type="Script" uid="uid://ciafudndgaofy" path="res://scenes/main_menu/main_menu.gd" id="1_isws5"]
+
+[node name="MainMenu" type="Control" unique_id=1910355713]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_isws5")
+
+[node name="Background" type="ColorRect" parent="." unique_id=578453246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3254902, 0.101960786, 1, 1)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1167692088]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 59.0
+offset_right = 489.0
+offset_bottom = 114.0
+theme_override_font_sizes/font_size = 40
+text = "Rey de la Pradera"
+
+[node name="PlayButton" type="Button" parent="." unique_id=1931660179]
+layout_mode = 0
+offset_left = 297.0
+offset_top = 229.0
+offset_right = 338.0
+offset_bottom = 260.0
+text = "Play"

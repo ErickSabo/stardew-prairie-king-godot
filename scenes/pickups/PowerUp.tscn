@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://djws4e8r6rhk6"]
+
+[ext_resource type="Script" uid="uid://dpy1sxdkmfutq" path="res://scenes/pickups/power_up.gd" id="1_exjo6"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_riqys"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 8.0
+
+[node name="PowerUp" type="Area2D" unique_id=1373811943]
+collision_layer = 8
+script = ExtResource("1_exjo6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1267514237]
+modulate = Color(0, 0.51643044, 0.99677914, 1)
+scale = Vector2(14, 14)
+texture = SubResource("PlaceholderTexture2D_riqys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1927352354]
+shape = SubResource("CircleShape2D_bhunq")

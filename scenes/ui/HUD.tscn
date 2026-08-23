@@ -6,9 +6,15 @@
 script = ExtResource("1_kw0id")
 
 [node name="LivesLabel" type="Label" parent="." unique_id=973061542]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 76.0
-offset_bottom = 39.0
+offset_left = 17.0
+offset_top = 50.0
+offset_right = 91.0
+offset_bottom = 78.0
 theme_override_font_sizes/font_size = 20
 text = "Vidas: 3"
+
+[node name="PowerUpLabel" type="Label" parent="." unique_id=597886383]
+offset_left = 21.0
+offset_top = 20.0
+offset_right = 61.0
+offset_bottom = 43.0

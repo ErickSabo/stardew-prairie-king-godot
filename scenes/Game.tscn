@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://db66ycr2b6gip"]
 
 [ext_resource type="PackedScene" uid="uid://4unih5skacq4" path="res://scenes/player/Player.tscn" id="1_ibkli"]
+[ext_resource type="Script" uid="uid://dgm322hr407wk" path="res://scenes/game.gd" id="1_kiw3p"]
 [ext_resource type="PackedScene" uid="uid://cwo1h5tkwipty" path="res://scenes/enemies/Slime.tscn" id="2_qbsmt"]
 [ext_resource type="PackedScene" uid="uid://blyx6bnm214nf" path="res://scenes/EnemySpawner.tscn" id="3_78awf"]
 [ext_resource type="PackedScene" uid="uid://blj4wqqxb1sts" path="res://scenes/ui/HUD.tscn" id="3_cpr0p"]
 [ext_resource type="PackedScene" uid="uid://ctckug4xtv25k" path="res://scenes/ui/GameOverScreen.tscn" id="5_s0nni"]
+[ext_resource type="PackedScene" uid="uid://rmjlv652wjh3" path="res://scenes/ui/LevelCompleteScreen.tscn" id="7_400sg"]
 
 [node name="Game" type="Node2D" unique_id=1036950763]
+script = ExtResource("1_kiw3p")
 
 [node name="Player" parent="." unique_id=665004234 instance=ExtResource("1_ibkli")]
 position = Vector2(310, 163)
@@ -17,3 +20,5 @@ position = Vector2(310, 163)
 enemy_scene = ExtResource("2_qbsmt")
 
 [node name="GameOverScreen" parent="." unique_id=1991949052 instance=ExtResource("5_s0nni")]
+
+[node name="LevelCompleteScreen" parent="." unique_id=1161231552 instance=ExtResource("7_400sg")]
