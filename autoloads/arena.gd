@@ -29,3 +29,10 @@ func clamp_to_field(pos: Vector2) -> Vector2:
 
 func is_inside_field(pos: Vector2) -> bool:
 	return play_field_rect.has_point(pos)
+
+func get_random_position_inside_field(margin: float = 16.0) -> Vector2:
+	var r = play_field_rect
+	return Vector2(
+		randf_range(r.position.x + margin, r.position.x + r.size.x - margin),
+		randf_range(r.position.y + margin, r.position.y + r.size.y - margin)
+	)

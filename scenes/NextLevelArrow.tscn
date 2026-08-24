@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b7j3xguw87eeo"]
+
+[ext_resource type="Script" uid="uid://y7mqyo8rlyto" path="res://scenes/next_level_arrow.gd" id="1_2n4n8"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_riqys"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(20, 54)
+
+[node name="NextLevelArrow" type="Area2D" unique_id=2050777913]
+collision_layer = 32
+script = ExtResource("1_2n4n8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1843802585]
+self_modulate = Color(0.68500006, 1, 0.3, 1)
+position = Vector2(-2.3841858e-07, -1.9073486e-06)
+scale = Vector2(6, 53.999992)
+texture = SubResource("PlaceholderTexture2D_riqys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1160045250]
+shape = SubResource("RectangleShape2D_bhunq")

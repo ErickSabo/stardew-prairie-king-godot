@@ -34,3 +34,7 @@ func _on_power_up_stored(power_up_type) -> void:
 
 func _on_power_up_cleared() -> void:
 	$PowerUpLabel.text = ""
+
+func update_time_bar(remaining: float, total: float) -> void:
+	$TimeBar.max_value = total
+	$TimeBar.value = remaining

@@ -31,8 +31,8 @@ text = "Rey de la Pradera"
 
 [node name="PlayButton" type="Button" parent="." unique_id=1931660179]
 layout_mode = 0
-offset_left = 364.0
+offset_left = 350.0
 offset_top = 289.0
-offset_right = 405.0
+offset_right = 391.0
 offset_bottom = 320.0
 text = "Play"

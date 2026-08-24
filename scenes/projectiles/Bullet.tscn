@@ -23,7 +23,3 @@ texture = SubResource("PlaceholderTexture2D_bhunq")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1642940653]
 scale = Vector2(4, 4)
 shape = SubResource("CircleShape2D_bhunq")
-
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1420774882]
-scale = Vector2(4, 4)
-rect = Rect2(-1, -1, 2, 2)

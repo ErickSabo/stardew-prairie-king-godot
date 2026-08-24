@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://4unih5skacq4" path="res://scenes/player/Player.tscn" id="1_ibkli"]
 [ext_resource type="Script" uid="uid://dgm322hr407wk" path="res://scenes/game.gd" id="1_kiw3p"]
-[ext_resource type="PackedScene" uid="uid://cwo1h5tkwipty" path="res://scenes/enemies/Slime.tscn" id="2_qbsmt"]
 [ext_resource type="PackedScene" uid="uid://blyx6bnm214nf" path="res://scenes/EnemySpawner.tscn" id="3_78awf"]
 [ext_resource type="PackedScene" uid="uid://blj4wqqxb1sts" path="res://scenes/ui/HUD.tscn" id="3_cpr0p"]
 [ext_resource type="PackedScene" uid="uid://ctckug4xtv25k" path="res://scenes/ui/GameOverScreen.tscn" id="5_s0nni"]
@@ -26,11 +25,48 @@ color = Color(0.44, 0.28292, 0.1628, 1)
 [node name="Player" parent="." unique_id=665004234 instance=ExtResource("1_ibkli")]
 position = Vector2(378, 260)
 
-[node name="Hud" parent="." unique_id=1060661837 instance=ExtResource("3_cpr0p")]
+[node name="HUD" parent="." unique_id=1060661837 instance=ExtResource("3_cpr0p")]
 
 [node name="EnemySpawner" parent="." unique_id=1712660100 instance=ExtResource("3_78awf")]
-enemy_scene = ExtResource("2_qbsmt")
+
+[node name="SpawnTop" type="Marker2D" parent="EnemySpawner" unique_id=1903124319]
+position = Vector2(378, 35)
+
+[node name="SpawnBottom" type="Marker2D" parent="EnemySpawner" unique_id=818652071]
+position = Vector2(378, 467)
+
+[node name="SpawnLeft" type="Marker2D" parent="EnemySpawner" unique_id=1268433534]
+position = Vector2(161, 251)
+
+[node name="SpawnRight" type="Marker2D" parent="EnemySpawner" unique_id=1132144869]
+position = Vector2(595, 251)
+
+[node name="SpawnLeftTop" type="Marker2D" parent="EnemySpawner" unique_id=1270814765]
+position = Vector2(356, 35)
+
+[node name="SpawnLeftBottom" type="Marker2D" parent="EnemySpawner" unique_id=411814699]
+position = Vector2(356, 467)
+
+[node name="SpawnRightTop" type="Marker2D" parent="EnemySpawner" unique_id=137309959]
+position = Vector2(400, 35)
+
+[node name="SpawnRightBottom" type="Marker2D" parent="EnemySpawner" unique_id=1346064722]
+position = Vector2(400, 467)
+
+[node name="SpawnTopLeft" type="Marker2D" parent="EnemySpawner" unique_id=467921383]
+position = Vector2(595, 274)
+
+[node name="SpawnTopRight" type="Marker2D" parent="EnemySpawner" unique_id=1639016261]
+position = Vector2(595, 228)
+
+[node name="SpawnBottomLeft" type="Marker2D" parent="EnemySpawner" unique_id=485150435]
+position = Vector2(161, 274)
+
+[node name="SpawnBottomRight" type="Marker2D" parent="EnemySpawner" unique_id=749408020]
+position = Vector2(161, 228)
 
 [node name="GameOverScreen" parent="." unique_id=1991949052 instance=ExtResource("5_s0nni")]
+visible = false
 
 [node name="LevelCompleteScreen" parent="." unique_id=1161231552 instance=ExtResource("7_400sg")]
+visible = false

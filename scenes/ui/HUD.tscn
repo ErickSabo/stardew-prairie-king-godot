@@ -26,3 +26,10 @@ offset_right = 128.0
 offset_bottom = 120.0
 theme_override_font_sizes/font_size = 20
 text = "Monedas: 0"
+
+[node name="TimeBar" type="ProgressBar" parent="." unique_id=439878766]
+offset_left = 153.0
+offset_right = 603.0
+offset_bottom = 27.0
+max_value = 60.0
+show_percentage = false
