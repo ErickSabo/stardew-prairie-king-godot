@@ -13,13 +13,13 @@ radius = 8.0
 
 [node name="Slime" type="CharacterBody2D" unique_id=731261540]
 collision_layer = 2
-collision_mask = 2
+collision_mask = 194
 script = ExtResource("1_5yjvb")
 speed = 35.0
 max_health = 3
+can_destroy_armadillo = true
 power_up_scene = ExtResource("2_6x2hh")
 coin_scene = ExtResource("3_u7kov")
-can_destroy_armadillo = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=972188455]
 modulate = Color(0, 0, 0.02745098, 1)

@@ -11,7 +11,7 @@ radius = 1.0
 position = Vector2(65, 33)
 scale = Vector2(3, 3)
 collision_layer = 4
-collision_mask = 2
+collision_mask = 66
 script = ExtResource("1_ci251")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1423659630]

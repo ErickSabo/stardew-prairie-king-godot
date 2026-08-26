@@ -8,6 +8,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
 
 [node name="Player" type="CharacterBody2D" unique_id=665004234 groups=["player"]]
+collision_mask = 193
 script = ExtResource("1_wr5hl")
 bullet_scene = ExtResource("2_gfjak")
 

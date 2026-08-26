@@ -50,12 +50,7 @@ func _physics_process(delta: float) -> void:
 		_deploy()
 		return
 
-	var direction: Vector2
-	if abs(offset.x) > abs(offset.y):
-		direction = Vector2(sign(offset.x), 0)
-	else:
-		direction = Vector2(0, sign(offset.y))
-
+	var direction = _resolve_direction(offset)
 	velocity = direction * speed
 	move_and_slide()
 
@@ -64,6 +59,30 @@ func _physics_process(delta: float) -> void:
 			has_entered_field = true
 	else:
 		global_position = Arena.clamp_to_field(global_position)
+
+func _resolve_direction(offset: Vector2) -> Vector2:
+	var primary: Vector2
+	var secondary: Vector2
+
+	if abs(offset.x) >= abs(offset.y):
+		primary = Vector2(sign(offset.x), 0) if offset.x != 0 else Vector2(0, sign(offset.y))
+		secondary = Vector2(0, sign(offset.y)) if offset.y != 0 else Vector2(sign(offset.x), 0)
+	else:
+		primary = Vector2(0, sign(offset.y)) if offset.y != 0 else Vector2(sign(offset.x), 0)
+		secondary = Vector2(sign(offset.x), 0) if offset.x != 0 else Vector2(0, sign(offset.y))
+
+	if not _is_direction_blocked(primary):
+		return primary
+	if secondary != Vector2.ZERO and not _is_direction_blocked(secondary):
+		return secondary
+	if not _is_direction_blocked(-primary):
+		return -primary
+	return Vector2.ZERO
+
+func _is_direction_blocked(direction: Vector2) -> bool:
+	if direction == Vector2.ZERO:
+		return false
+	return test_move(global_transform, direction * 6.0)
 
 func _deploy() -> void:
 	is_deployed = true

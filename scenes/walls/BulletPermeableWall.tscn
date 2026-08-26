@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b0menycep5csp"]
+
+[ext_resource type="Script" uid="uid://bxmetf0uq0616" path="res://scenes/walls/bullet_permeable_wall.gd" id="1_u1830"]
+
+[node name="BulletPermeableWall" type="StaticBody2D" unique_id=604224879]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("1_u1830")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=464744475]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.0666666, 0, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=128133573]

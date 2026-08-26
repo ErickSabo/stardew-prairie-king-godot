@@ -3,35 +3,48 @@ extends Node2D
 signal level_completed
 signal time_updated(remaining: float, total: float)
 
-var enemy_scenes: Array = []
 @export var level_duration: float = 60.0
 @export var min_spawn_interval: float = 0.5
 @export var max_spawn_interval: float = 1.5
 
+var enemy_scenes: Array = []
+var all_spawn_points: Dictionary = {}
+var active_spawn_points: Array = []
 var time_remaining: float
 var enemies_alive: int = 0
 var spawning_active: bool = false
-var spawn_points: Array = []
 
 func _ready() -> void:
-	spawn_points = [
-		$SpawnTop, $SpawnBottom, $SpawnLeft, $SpawnRight,
-		$SpawnLeftTop, $SpawnLeftBottom,
-		$SpawnRightTop, $SpawnRightBottom,
-		$SpawnTopLeft, $SpawnTopRight,
-		$SpawnBottomLeft, $SpawnBottomRight,
-	]
+	all_spawn_points = {
+		"SpawnTop": $SpawnTop, "SpawnBottom": $SpawnBottom,
+		"SpawnLeft": $SpawnLeft, "SpawnRight": $SpawnRight,
+		"SpawnLeftTop": $SpawnLeftTop, "SpawnLeftBottom": $SpawnLeftBottom,
+		"SpawnRightTop": $SpawnRightTop, "SpawnRightBottom": $SpawnRightBottom,
+		"SpawnTopLeft": $SpawnTopLeft, "SpawnTopRight": $SpawnTopRight,
+		"SpawnBottomLeft": $SpawnBottomLeft, "SpawnBottomRight": $SpawnBottomRight,
+	}
 	$SpawnTimer.timeout.connect(_on_spawn_timer_timeout)
 	start_level()
 
 func start_level() -> void:
 	enemy_scenes = StageManager.get_current_level_enemies()
-	print("Enemigos cargados para este nivel: ", enemy_scenes)
+	_update_active_spawn_points()
 	time_remaining = level_duration
 	enemies_alive = 0
 	spawning_active = true
 	time_updated.emit(time_remaining, level_duration)
 	_schedule_next_spawn()
+
+func _update_active_spawn_points() -> void:
+	var allowed_names = StageManager.get_current_level_spawn_points()
+
+	if allowed_names.is_empty():
+		active_spawn_points = all_spawn_points.values()
+	else:
+		active_spawn_points = []
+		for point_name in allowed_names:
+			if all_spawn_points.has(point_name):
+				active_spawn_points.append(all_spawn_points[point_name])
 
 func _process(delta: float) -> void:
 	if not spawning_active:
@@ -56,7 +69,6 @@ func _on_spawn_timer_timeout() -> void:
 func _stop_spawning() -> void:
 	spawning_active = false
 	$SpawnTimer.stop()
-	print("Tiempo agotado, ya no aparecen más enemigos")
 	_check_level_complete()
 
 func spawn_enemy() -> void:
@@ -73,7 +85,11 @@ func spawn_enemy() -> void:
 		if "has_entered_field" in enemy:
 			enemy.has_entered_field = true
 	else:
-		var chosen_point = spawn_points[randi() % spawn_points.size()]
+		if active_spawn_points.is_empty():
+			enemy.queue_free()
+			enemies_alive -= 0
+			return
+		var chosen_point = active_spawn_points[randi() % active_spawn_points.size()]
 		enemy.global_position = chosen_point.global_position
 
 	enemies_alive += 1
@@ -84,5 +100,4 @@ func _on_enemy_died() -> void:
 
 func _check_level_complete() -> void:
 	if not spawning_active and enemies_alive <= 0:
-		print("Nivel completado")
 		level_completed.emit()

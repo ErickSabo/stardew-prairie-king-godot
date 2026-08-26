@@ -22,8 +22,10 @@ offset_right = 603.0
 offset_bottom = 476.0
 color = Color(0.44, 0.28292, 0.1628, 1)
 
+[node name="WallsContainer" type="Node2D" parent="." unique_id=409171085]
+
 [node name="Player" parent="." unique_id=665004234 instance=ExtResource("1_ibkli")]
-position = Vector2(378, 260)
+position = Vector2(375, 204)
 
 [node name="HUD" parent="." unique_id=1060661837 instance=ExtResource("3_cpr0p")]
 
@@ -42,28 +44,28 @@ position = Vector2(161, 251)
 position = Vector2(595, 251)
 
 [node name="SpawnLeftTop" type="Marker2D" parent="EnemySpawner" unique_id=1270814765]
-position = Vector2(356, 35)
+position = Vector2(360, 35)
 
 [node name="SpawnLeftBottom" type="Marker2D" parent="EnemySpawner" unique_id=411814699]
-position = Vector2(356, 467)
+position = Vector2(359, 467)
 
 [node name="SpawnRightTop" type="Marker2D" parent="EnemySpawner" unique_id=137309959]
-position = Vector2(400, 35)
+position = Vector2(396, 35)
 
 [node name="SpawnRightBottom" type="Marker2D" parent="EnemySpawner" unique_id=1346064722]
-position = Vector2(400, 467)
+position = Vector2(397, 467)
 
 [node name="SpawnTopLeft" type="Marker2D" parent="EnemySpawner" unique_id=467921383]
-position = Vector2(595, 274)
+position = Vector2(595, 268)
 
 [node name="SpawnTopRight" type="Marker2D" parent="EnemySpawner" unique_id=1639016261]
-position = Vector2(595, 228)
+position = Vector2(595, 232)
 
 [node name="SpawnBottomLeft" type="Marker2D" parent="EnemySpawner" unique_id=485150435]
-position = Vector2(161, 274)
+position = Vector2(161, 269)
 
 [node name="SpawnBottomRight" type="Marker2D" parent="EnemySpawner" unique_id=749408020]
-position = Vector2(161, 228)
+position = Vector2(161, 233)
 
 [node name="GameOverScreen" parent="." unique_id=1991949052 instance=ExtResource("5_s0nni")]
 visible = false

@@ -4,11 +4,11 @@ signal died
 
 @export var speed: float = 60.0
 @export var max_health: int = 1
+@export var can_destroy_armadillo: bool = false
 @export var power_up_scene: PackedScene
 @export var power_up_drop_chance: float = 0.15
 @export var coin_scene: PackedScene
 @export var coin_drop_chance: float = 0.4
-@export var can_destroy_armadillo: bool = false
 
 var current_health: int
 var player: Node2D = null
@@ -30,9 +30,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		move_and_slide()
 	else:
-		var direction = _get_cardinal_direction_to_player()
-		if player.contact_kill:
-			direction = -direction
+		var direction = _get_movement_direction()
 		velocity = direction * speed
 		move_and_slide()
 
@@ -42,17 +40,39 @@ func _physics_process(delta: float) -> void:
 	else:
 		global_position = Arena.clamp_to_field(global_position)
 
-func _get_cardinal_direction_to_player() -> Vector2:
+func _get_movement_direction() -> Vector2:
 	var offset = player.global_position - global_position
-	if abs(offset.x) > abs(offset.y):
-		return Vector2(sign(offset.x), 0)
+	if player.contact_kill:
+		offset = -offset
+	return _resolve_direction(offset)
+
+func _resolve_direction(offset: Vector2) -> Vector2:
+	var primary: Vector2
+	var secondary: Vector2
+
+	if abs(offset.x) >= abs(offset.y):
+		primary = Vector2(sign(offset.x), 0) if offset.x != 0 else Vector2(0, sign(offset.y))
+		secondary = Vector2(0, sign(offset.y)) if offset.y != 0 else Vector2(sign(offset.x), 0)
 	else:
-		return Vector2(0, sign(offset.y))
+		primary = Vector2(0, sign(offset.y)) if offset.y != 0 else Vector2(sign(offset.x), 0)
+		secondary = Vector2(sign(offset.x), 0) if offset.x != 0 else Vector2(0, sign(offset.y))
+
+	if not _is_direction_blocked(primary):
+		return primary
+	if secondary != Vector2.ZERO and not _is_direction_blocked(secondary):
+		return secondary
+	if not _is_direction_blocked(-primary):
+		return -primary
+	return Vector2.ZERO
+
+func _is_direction_blocked(direction: Vector2) -> bool:
+	if direction == Vector2.ZERO:
+		return false
+	return test_move(global_transform, direction * 6.0)
 
 func take_damage(amount: int) -> void:
 	if is_dead:
 		return
-
 	current_health -= amount
 	if current_health <= 0:
 		is_dead = true
@@ -105,7 +125,6 @@ func _on_hurt_area_body_entered(body: Node2D) -> void:
 		return
 	if not body.is_in_group("player"):
 		return
-
 	if body.contact_kill:
 		take_damage(max_health)
 	elif body.has_method("take_damage"):
